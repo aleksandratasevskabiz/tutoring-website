@@ -1,12 +1,12 @@
-/* Alternative look: the app's branding (warm cream, dark brown, terracotta, olive green, gold;
+/* Alternative look: the app's branding (warm cream, dark brown, terracotta, pepper red, gold; no green;
    Fraunces + Plus Jakarta Sans; soft borders and shadows). Load AFTER styles.css. */
 :root {
   --white: #F8F6F1;          /* cream page */
   --black: #2B1B12;          /* dark brown text */
   --coral: #F2B84B;          /* gold highlight */
   --terracotta: #BB431B;
-  --green: #416C3D;
-  --sage: #E1EBE0;
+  --pepper: #A8321A;         /* roasted red pepper, replaces green */
+  --gold-tint: #FCEFD3;
   --card: #FBFAF9;
   --line: #E0D8CC;
   --muted: #756157;
@@ -17,7 +17,7 @@
 
 h1, h2 { font-weight: 600; letter-spacing: -.015em; }
 h1 em, h2 em { background: var(--coral); color: var(--black); font-style: italic; }
-.band { background: var(--green); color: #F8F6F1; }
+.band { background: var(--pepper); color: #F8F6F1; }
 .band .kicker { color: var(--coral); }
 .kicker { color: var(--terracotta); }
 
@@ -57,12 +57,13 @@ h1 em, h2 em { background: var(--coral); color: var(--black); font-style: italic
 .su-prog i { background: var(--line); }
 .su-prog i.on { background: var(--terracotta); }
 .su-opt { border: 1px solid var(--line); background: #FFFFFF; }
-.su-opt[aria-checked="true"], .su-opt[aria-pressed="true"] { background: var(--sage); border: 2px solid var(--green); padding: 13px 15px; }
+.su-opt[aria-checked="true"], .su-opt[aria-pressed="true"] { background: var(--gold-tint); border: 2px solid var(--terracotta); padding: 13px 15px; }
 .su-opt .mark { border: 1.5px solid var(--line); }
-.su-opt[aria-checked="true"] .mark, .su-opt[aria-pressed="true"] .mark { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.su-opt[aria-checked="true"] .mark, .su-opt[aria-pressed="true"] .mark { background: var(--terracotta); border-color: var(--terracotta); color: #FFFFFF; }
 .su-field input, .su-field select, .su-field textarea { border: 1px solid #D6CEC2; background: #FFFFFF; }
 .su-field input:focus, .su-field select:focus, .su-field textarea:focus { box-shadow: 0 0 0 3px rgba(187, 67, 27, .25); border-color: var(--terracotta); }
-.su-note { background: var(--sage); border: 0; }
+.su-note { background: var(--gold-tint); border: 0; }
 .su-sum { border-top: 1px solid var(--line); }
+.hero-photo img { border: 0; box-shadow: var(--soft-shadow); border-radius: 24px; }
 .su-done .big { background: var(--coral); border: 0; font-family: var(--display); box-shadow: var(--soft-shadow); }
 :focus-visible { outline-color: var(--terracotta); }
