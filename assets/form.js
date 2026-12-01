@@ -113,7 +113,7 @@
           var i = S[group].indexOf(value);
           if (i > -1) S[group].splice(i, 1); else S[group].push(value);
         } else {
-          if (group === 'level' && S.level !== value) S.plan = '';
+          if (group === 'level' && S.level !== value && ((value === 'conversational') !== (S.plan === 'private' || S.plan === 'later-group'))) S.plan = '';
           S[group] = value;
         }
         render();
@@ -341,6 +341,14 @@
   function boot() {
     root = document.getElementById('signup');
     if (!root) return;
+    // Plan buttons on the pricing cards: preselect that plan, then jump to the form.
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-plan]');
+      if (!b) return;
+      S.plan = b.getAttribute('data-plan');
+      if (S.level === 'conversational') S.level = '';
+      render();
+    });
     render();
     var go2 = function () { lockHeight(); };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go2); else setTimeout(go2, 300);
