@@ -150,10 +150,10 @@
           return [
             el('p', { class: 'su-help', text: "It would be too easy for you. Choose one:" }),
             el('div', { class: 'su-opts', role: 'radiogroup', 'aria-label': 'What you want' }, [
-              choice('plan', 'private', 'Private lessons with me', '1-on-1, at your level, booked on Preply'),
+              choice('plan', 'private', 'Private lessons with me', '1-on-1, at your level'),
               choice('plan', 'later-group', 'A later group at my level', "I'll let you know when one opens")
             ]),
-            S.plan === 'private' ? el('p', { class: 'su-note', html: 'You can book straight away on <a href="' + PREPLY + '" target="_blank" rel="noopener">my Preply page</a>, or finish this form and I’ll message you.' }) : null
+            S.plan === 'private' ? el('p', { class: 'su-note', html: 'You can book straight away on <a href="' + PREPLY + '" target="_blank" rel="noopener">my booking page</a>, or finish this form and I’ll message you.' }) : null
           ];
         }
         return [el('div', { class: 'su-opts', role: 'radiogroup', 'aria-label': 'Classes per week' }, [
