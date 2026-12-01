@@ -86,7 +86,7 @@
   var zone = detectZone();
   var S = {
     level: '', plan: '', country: guessCountry(zone), zone: zone,
-    days: [], parts: [], name: '', email: '', phone: '', whatsapp: true, notes: ''
+    days: [], parts: [], open: [], name: '', email: '', phone: '', whatsapp: true, notes: ''
   };
   var step = 0;
   var TOTAL = 6;
@@ -177,15 +177,18 @@
         var chips = [];
         GROUPS.forEach(function (g) {
           var ids = g.ranges.map(function (r) { return r[0] + '-' + r[1]; });
-          var all = ids.every(function (id) { return S.parts.indexOf(id) > -1; });
-          var gb = el('button', { type: 'button', class: 'su-chip su-chip-group', 'aria-pressed': String(all), onclick: function () {
-            ids.forEach(function (id) { var i = S.parts.indexOf(id); if (all && i > -1) S.parts.splice(i, 1); if (!all && i < 0) S.parts.push(id); });
+          var open = S.open.indexOf(g.id) > -1;
+          var gb = el('button', { type: 'button', class: 'su-chip su-chip-group', 'aria-expanded': String(open), 'aria-pressed': String(open), onclick: function () {
+            if (open) {
+              S.open.splice(S.open.indexOf(g.id), 1);
+              S.parts = S.parts.filter(function (id) { return ids.indexOf(id) < 0; });
+            } else S.open.push(g.id);
             render();
           } });
           gb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[g.icon] + '</svg>';
           gb.appendChild(document.createTextNode(g.label));
           chips.push(gb);
-          ids.forEach(function (id) {
+          if (open) ids.forEach(function (id) {
             chips.push(el('button', { type: 'button', class: 'su-chip', 'aria-pressed': String(S.parts.indexOf(id) > -1), 'aria-label': g.label + ' ' + id, text: id, onclick: function () { toggle('parts', id); render(); } }));
           });
         });
@@ -201,7 +204,7 @@
         ];
       },
       ok: function () {
-        if (!S.parts.length) return 'Pick at least one time.';
+        if (!S.parts.length) return S.open.length ? 'Pick at least one time.' : 'Tap Morning, Afternoon, Evening or Night, then pick a time.';
         if (!S.days.length) return 'Pick at least one day.';
         return '';
       }
