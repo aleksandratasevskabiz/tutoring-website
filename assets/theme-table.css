@@ -70,3 +70,5 @@ h1 em, h2 em { background: none; color: var(--terracotta); font-style: italic; p
 .hero-photo img { border: 0; box-shadow: var(--soft-shadow); border-radius: 24px; }
 .su-done .big { background: var(--coral); border: 0; font-family: var(--display); box-shadow: var(--soft-shadow); }
 :focus-visible { outline-color: var(--terracotta); }
+
+.pv-next li { border: 1px solid var(--line); background: #FFFFFF; }

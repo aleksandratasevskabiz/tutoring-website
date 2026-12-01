@@ -163,6 +163,15 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* intro above the form */
 .join-intro { max-width: 640px; margin: 0 auto; width: 100%; display: grid; gap: 12px; }
 
+/* private lessons */
+.plans-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 820px) { .plans-3 { grid-template-columns: minmax(0, 1fr); } }
+.su-note p + p { margin-top: 8px; }
+.pv-next { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: n; }
+.pv-next li { counter-increment: n; display: grid; gap: 8px; justify-items: start; border: 2px solid var(--black); border-radius: 18px; padding: 18px; }
+.pv-next li b::before { content: counter(n) ". "; }
+.pv-next li b { font-family: var(--display); font-size: 20px; }
+
 /* /join page */
 .join-page { padding-block: 40px 64px; }
 .join-head { max-width: 640px; margin: 0 auto 28px; display: grid; gap: 12px; }
