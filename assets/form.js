@@ -232,7 +232,8 @@
         ];
         return [
           field('su-notes', 'Optional', el('textarea', { id: 'su-notes', placeholder: "For example: my partner's family is from Bitola and I want to talk to her grandma.", oninput: function (e) { S.notes = e.target.value; } }, [S.notes])),
-          el('div', { class: 'su-sum' }, rows.map(function (r) { return el('div', null, [el('span', { text: r[0] }), el('span', { text: r[1] || '' })]); }))
+          el('div', { class: 'su-sum' }, rows.map(function (r) { return el('div', null, [el('span', { text: r[0] }), el('span', { text: r[1] || '' })]); })),
+          el('p', { class: 'su-note', text: isAdvanced() ? 'Saving your spot puts you on my list. Nothing to pay today.' : 'By saving your spot, you confirm you want to start classes in February. Nothing to pay today.' })
         ];
       },
       ok: function () { return ''; }

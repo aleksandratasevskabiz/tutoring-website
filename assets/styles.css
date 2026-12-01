@@ -160,6 +160,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .su-done { text-align: center; justify-items: center; }
 .su-done .big { font-family: var(--display); font-weight: 900; font-size: 64px; width: 110px; height: 110px; display: grid; place-items: center; background: var(--coral); border: 3px solid var(--black); border-radius: 28px; transform: rotate(-5deg); }
 
+/* intro above the form */
+.join-intro { max-width: 640px; margin: 0 auto; width: 100%; display: grid; gap: 12px; }
+
 /* /join page */
 .join-page { padding-block: 40px 64px; }
 .join-head { max-width: 640px; margin: 0 auto 28px; display: grid; gap: 12px; }
