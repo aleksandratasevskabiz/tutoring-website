@@ -135,10 +135,12 @@ h1 em, h2 em { font-style: normal; background: var(--coral); color: var(--black)
 /* ---------- sign-up form ---------- */
 .signup { background: var(--white); color: var(--black); border: 2px solid var(--black); border-radius: 26px; box-shadow: 8px 8px 0 var(--coral); padding: clamp(22px, 4vw, 36px); max-width: 640px; margin: 0 auto; display: grid; gap: 20px; }
 /* Same size on every step: full width up to 640px, fixed minimum height, buttons pinned to the bottom. */
-.signup { width: 100%; min-height: 660px; display: flex; flex-direction: column; justify-content: flex-start; }
-.signup > .su-nav { margin-top: auto; }
+.signup { width: 100%; min-height: 480px; display: flex; flex-direction: column; justify-content: flex-start; }
+.signup > .su-nav { margin-top: auto; border-top: 2px solid rgba(17,17,17,.1); padding-top: 18px; }
 .signup > .su-done { margin-block: auto; }
-@media (max-width: 640px) { .signup { min-height: 640px; } }
+.su-head { display: flex; justify-content: space-between; align-items: baseline; }
+.su-title { margin-top: 4px; }
+.su-title:focus { outline: none; }
 .su-step { font-size: 14px; font-weight: 700; color: var(--muted); }
 .su-prog { display: flex; gap: 5px; }
 .su-prog i { flex: 1; height: 6px; border-radius: 6px; background: rgba(17,17,17,.12); display: block; }

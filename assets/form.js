@@ -217,6 +217,25 @@
       }
     },
     {
+      title: function () { return 'How do I reach you?'; },
+      body: function () {
+        var dial = DIAL[S.country] || '+';
+        if (!S.phone) S.phone = dial + ' ';
+        return [
+          field('su-name', 'Your name', el('input', { id: 'su-name', type: 'text', autocomplete: 'name', value: S.name, oninput: function (e) { S.name = e.target.value; } })),
+          field('su-email', 'Email', el('input', { id: 'su-email', type: 'email', autocomplete: 'email', inputmode: 'email', value: S.email, oninput: function (e) { S.email = e.target.value.trim(); } })),
+          field('su-phone', 'Phone', el('input', { id: 'su-phone', type: 'tel', autocomplete: 'tel', inputmode: 'tel', value: S.phone, oninput: function (e) { S.phone = e.target.value; } }), 'With country code. For class reminders.'),
+          el('label', { class: 'su-check' }, [(function () { var c = el('input', { type: 'checkbox', id: 'su-wa', onchange: function (e) { S.whatsapp = e.target.checked; } }); c.checked = S.whatsapp; return c; })(), "I'm on WhatsApp"])
+        ];
+      },
+      ok: function () {
+        if (S.name.trim().length < 2) return 'Add your name.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email)) return 'That email looks incomplete. Check it and try again.';
+        if (S.phone.replace(/\D/g, '').length < 7) return 'Add your phone number, starting with your country code.';
+        return '';
+      }
+    },
+    {
       title: function () { return 'Anything you want me to know?'; },
       body: function () {
         var chosen = chosenDays() + ' · ' + chosenParts().map(partRange).join(', ');
@@ -310,6 +329,22 @@
     ]));
   }
 
-  function boot() { root = document.getElementById('signup'); if (root) render(); }
+  // Keep the card the same height on every step: measure each step once, use the tallest.
+  function lockHeight() {
+    if (!root) return;
+    var keep = step, keepPhone = S.phone, max = 0;
+    root.style.minHeight = '0px';
+    for (var i = 0; i < TOTAL; i++) { step = i; render(); max = Math.max(max, root.offsetHeight); }
+    step = keep; S.phone = keepPhone; render();
+    root.style.minHeight = max + 'px';
+  }
+  function boot() {
+    root = document.getElementById('signup');
+    if (!root) return;
+    render();
+    var go2 = function () { lockHeight(); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go2); else setTimeout(go2, 300);
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(lockHeight, 200); });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
