@@ -10,8 +10,15 @@
     ['few-words', 'A few words', 'Greetings, maybe the alphabet'],
     ['conversational', 'Simple conversations', 'I can introduce myself and chat']
   ];
-  var zone = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
-  var S = { level: '', name: '', email: '', phone: '', whatsapp: true, free: '' };
+  var S = { level: '', name: '', email: '', phone: '', whatsapp: true, free: '',
+    zone: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } })() };
+  function allZones() {
+    var z = [];
+    try { if (Intl.supportedValuesOf) z = Intl.supportedValuesOf('timeZone'); } catch (e) {}
+    if (!z.length) z = ['America/New_York','America/Chicago','America/Denver','America/Los_Angeles','America/Toronto','America/Vancouver','Europe/London','Europe/Berlin','Europe/Skopje','Australia/Sydney','Australia/Melbourne','Australia/Brisbane','Australia/Adelaide','Australia/Perth','Pacific/Auckland','UTC'];
+    if (z.indexOf(S.zone) < 0) z = [S.zone].concat(z);
+    return z;
+  }
   var root;
 
   function el(tag, attrs, kids) {
@@ -66,7 +73,9 @@
     root.appendChild(field('pv-phone', 'Phone (optional)', 'tel', 'phone', 'tel', 'With country code.'));
     root.appendChild(el('label', { class: 'su-check' }, [wa, "I'm on WhatsApp"]));
     root.appendChild(field('pv-free', "When are you usually free?", 'textarea', 'free', 'off', 'For example: weekday evenings, Saturday mornings'));
-    if (zone) root.appendChild(el('p', { class: 'su-help', text: 'Your time zone: ' + zone.replace(/_/g, ' ') }));
+    var zsel = el('select', { id: 'pv-zone', onchange: function (e) { S.zone = e.target.value; } },
+      allZones().map(function (z) { var op = el('option', { value: z, text: z.replace(/_/g, ' ') }); if (z === S.zone) op.selected = true; return op; }));
+    root.appendChild(el('div', { class: 'su-field' }, [el('label', { for: 'pv-zone', text: 'Your time zone' }), zsel, el('small', { class: 'su-help', text: 'Filled in for you. Change it only if it\u2019s wrong.' })]));
     root.appendChild(err);
     root.appendChild(el('div', { class: 'su-nav' }, [el('span'), btn]));
   }
@@ -79,7 +88,7 @@
       whatsapp: S.whatsapp ? 'yes' : 'no',
       level: lv ? lv[1] : '',
       free_times: S.free.trim(),
-      timezone: zone
+      timezone: S.zone
     };
     btn.disabled = true; btn.textContent = 'Sending…';
     if (window.SIGNUP_PREVIEW) { setTimeout(renderDone, 300); return; }
