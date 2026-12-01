@@ -16,7 +16,7 @@
 }
 
 h1, h2 { font-weight: 600; letter-spacing: -.015em; }
-h1 em, h2 em { background: var(--coral); color: var(--black); font-style: italic; }
+h1 em, h2 em { background: none; color: var(--terracotta); font-style: italic; padding: 0; border-radius: 0; }
 .band { background: var(--pepper); color: #F8F6F1; }
 .band .kicker { color: var(--coral); }
 .kicker { color: var(--terracotta); }
