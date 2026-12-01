@@ -49,6 +49,8 @@ h1 em, h2 em { background: none; color: var(--terracotta); font-style: italic; p
 .review .stars { color: var(--coral); -webkit-text-stroke: 0; }
 .review blockquote { font-family: var(--display); font-size: 18px; line-height: 1.4; }
 
+.stat { border: 1px solid var(--line); background: var(--card); box-shadow: var(--soft-shadow); }
+.stat b { font-weight: 600; color: var(--terracotta); }
 .faq details { border: 1px solid var(--line); background: var(--card); }
 
 .foot { background: var(--black); color: #F8F6F1; }

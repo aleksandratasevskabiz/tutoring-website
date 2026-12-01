@@ -103,6 +103,13 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .review figcaption { font-size: 14px; font-weight: 600; }
 .review .stars { color: var(--coral); letter-spacing: 2px; font-size: 18px; -webkit-text-stroke: 1px var(--black); }
 
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.stat { border: 2px solid var(--black); border-radius: 22px; padding: 22px; display: grid; gap: 4px; align-content: center; box-shadow: 5px 5px 0 var(--coral); }
+.stat b { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4vw, 40px); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 15px; font-weight: 600; opacity: .75; }
+@media (max-width: 640px) { .stats { grid-template-columns: minmax(0, 1fr); gap: 14px; } .stat { padding: 18px 20px; } }
+
 /* faq */
 .faq { display: grid; gap: 12px; max-width: 760px; }
 .faq details { border: 2px solid var(--black); border-radius: 18px; padding: 16px 20px; }
