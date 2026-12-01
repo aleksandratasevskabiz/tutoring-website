@@ -218,3 +218,6 @@ h1 em, h2 em { font-style: normal; background: var(--coral); color: var(--black)
 @media (max-width: 420px) { .topnav .btn { display: inline-flex; padding: 8px 14px; } .topnav { gap: 14px; } }
 .topnav a { white-space: nowrap; }
 @media (max-width: 420px) { .topnav { gap: 12px; } .topnav > a:not(.btn) { font-size: 14px; } .topnav .btn { font-size: 13px; padding: 8px 12px; } }
+/* Sticky nav */
+.top { position: sticky; top: 0; z-index: 20; }
+[id] { scroll-margin-top: 72px; }
