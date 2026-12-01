@@ -97,7 +97,7 @@
     root.appendChild(el('div', { class: 'su-done stack' }, [
       el('div', { class: 'big', 'aria-hidden': 'true', text: 'Ѓ' }),
       el('h2', { class: 'su-title', tabindex: '-1', text: 'Thanks' + (first ? ', ' + first : '') + '!' }),
-      el('p', { text: "I'll message you in the next day or two to set a time for your free trial lesson." }),
+      el('p', { text: "I'll message you in the next day or two to set a time for your free 20-minute trial." }),
       el('p', { class: 'su-help', text: 'Па се гледаме! (pa se gledame, see you soon)' })
     ]));
     var h = root.querySelector('.su-title'); if (h) h.focus({ preventScroll: true });
