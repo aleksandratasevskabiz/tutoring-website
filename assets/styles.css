@@ -41,7 +41,7 @@ h1 em, h2 em { font-style: normal; background: var(--coral); color: var(--black)
 .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 
 /* top bar */
-.top { border-bottom: 2px solid var(--black); background: var(--white); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; }
+.top { border-bottom: 2px solid var(--black); background: var(--white); }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 18px; text-decoration: none; }
 .brand svg { width: 34px; height: 34px; flex: none; }
@@ -206,3 +206,10 @@ h1 em, h2 em { font-style: normal; background: var(--coral); color: var(--black)
 .join-head a { font-weight: 700; }
 
 .stack > .btn { justify-self: start; }
+
+/* Nav bar (scrolls away with the page, not sticky) */
+.brand rect { fill: var(--coral); stroke: var(--black); stroke-width: 2; }
+.brand text { fill: var(--black); font-family: var(--display); }
+.topnav > a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+@media (max-width: 760px) { .topnav .nav-extra { display: none; } .brand span { display: none; } }
+@media (max-width: 420px) { .topnav { gap: 12px; } .topnav .btn { display: none; } }

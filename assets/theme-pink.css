@@ -58,3 +58,6 @@ h1 em, h2 em { background: none; color: var(--black); font-style: normal; paddin
 .pv-next li { border: 2px solid var(--black); background: var(--white); border-radius: 12px; }
 .su-done .big { background: var(--coral); border: 2px solid var(--black); box-shadow: none; }
 :focus-visible { outline-color: var(--black); }
+
+.top { border-bottom: 1px solid var(--line); }
+.top .btn { box-shadow: none; }
