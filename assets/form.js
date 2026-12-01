@@ -288,16 +288,21 @@
   function send(btn, err) {
     btn.disabled = true; btn.textContent = 'Sending…';
     if (window.SIGNUP_PREVIEW) { setTimeout(function () { step = TOTAL; render(); }, 400); return; }
+    // Show the thank-you right away; the email goes out in the background (FormSubmit is slow).
+    // If it fails, bring the last step back with an error so they can try again.
+    var body = JSON.stringify(payload());
+    step = TOTAL; render();
     fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
-      method: 'POST',
+      method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload())
+      body: body
     })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { if (d && String(d.success) === 'false') throw new Error(d.message); step = TOTAL; render(); })
+      .then(function (d) { if (d && String(d.success) === 'false') throw new Error(d.message); })
       .catch(function () {
-        btn.disabled = false; btn.textContent = 'Save my spot';
-        err.textContent = "That didn't go through. Check your connection and try again. If it keeps failing, email me at " + FORM_EMAIL + '.';
+        step = TOTAL - 1; render();
+        var e = root.querySelector('.su-err');
+        if (e) e.textContent = "That didn't go through. Check your connection and try again. If it keeps failing, email me at " + FORM_EMAIL + '.';
       });
   }
 
@@ -306,20 +311,17 @@
 
   function render() {
     root.innerHTML = '';
+    root.classList.remove('is-done');
     if (step >= TOTAL) {
       var first = S.name.trim().split(' ')[0];
       var msg = isAdvanced()
         ? (S.plan === 'private' ? "I'll message you about private lessons in the next day or two." : "I'll let you know as soon as a group at your level opens.")
         : null;
       root.style.minHeight = '0px';
+      root.classList.add('is-done');
       root.appendChild(el('div', { class: 'su-done stack' }, [
-        el('div', { class: 'big', 'aria-hidden': 'true', text: 'Ѓ' }),
         el('h2', { class: 'su-title', tabindex: '-1', text: "You're on the list" + (first ? ', ' + first : '') + '!' }),
-        msg ? el('p', { text: msg }) : el('ol', { class: 'su-next' }, [
-          el('li', { text: "I'll reach out once the group is formed." }),
-          el('li', { text: 'You pay to confirm your spot.' }),
-          el('li', { text: 'We start classes in mid-February.' })
-        ])
+        el('p', { text: msg || "I'll reach out once the group is formed. Then you pay and we start in mid-February." })
       ]));
       return;
     }

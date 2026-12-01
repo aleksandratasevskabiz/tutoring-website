@@ -37,6 +37,7 @@
 
   function renderForm() {
     root.innerHTML = '';
+    root.classList.remove('is-done');
     var err = el('p', { class: 'su-err', role: 'alert' });
     var opts = el('div', { class: 'su-opts', role: 'radiogroup', 'aria-label': 'Your level' }, LEVELS.map(function (l) {
       var on = S.level === l[0];
@@ -106,27 +107,29 @@
     };
     btn.disabled = true; btn.textContent = 'Sending…';
     if (window.SIGNUP_PREVIEW) { setTimeout(renderDone, 300); return; }
+    // Show the thank-you right away; the email goes out in the background (FormSubmit is slow).
+    renderDone();
     fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
-      method: 'POST',
+      method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { if (d && String(d.success) === 'false') throw new Error(d.message); renderDone(); })
+      .then(function (d) { if (d && String(d.success) === 'false') throw new Error(d.message); })
       .catch(function () {
-        btn.disabled = false; btn.textContent = 'Book my free trial';
-        err.textContent = "That didn't go through. Check your connection and try again. If it keeps failing, email me at " + FORM_EMAIL + '.';
+        renderForm();
+        var e = root.querySelector('.su-err');
+        if (e) e.textContent = "That didn't go through. Check your connection and try again. If it keeps failing, email me at " + FORM_EMAIL + '.';
       });
   }
 
   function renderDone() {
     var first = S.name.trim().split(' ')[0];
     root.innerHTML = '';
+    root.classList.add('is-done');
     root.appendChild(el('div', { class: 'su-done stack' }, [
-      el('div', { class: 'big', 'aria-hidden': 'true', text: 'Ѓ' }),
       el('h2', { class: 'su-title', tabindex: '-1', text: 'Thanks' + (first ? ', ' + first : '') + '!' }),
-      el('p', { text: "I'll message you in the next day or two to set a time for your free 20-minute trial." }),
-      el('p', { class: 'su-help', text: 'Па се гледаме! (pa se gledame, see you soon)' })
+      el('p', { text: "I'll message you in the next day or two to set a time for your free trial." })
     ]));
     var h = root.querySelector('.su-title'); if (h) h.focus({ preventScroll: true });
     root.scrollIntoView({ behavior: 'smooth', block: 'start' });
