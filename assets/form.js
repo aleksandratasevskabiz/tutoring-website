@@ -321,7 +321,7 @@
       root.classList.add('is-done');
       root.appendChild(el('div', { class: 'su-done stack' }, [
         el('h2', { class: 'su-title', tabindex: '-1', text: "You're on the list" + (first ? ', ' + first : '') + '!' }),
-        el('p', { text: msg || "I'll reach out once the group is formed. Then you pay and we start in mid-February." })
+        el('p', { text: msg || "I'll reach out with your class time and payment link once the group is formed. We start in mid-February." })
       ]));
       return;
     }
