@@ -42,14 +42,14 @@ their first week, one booking per weekly slot) → Stripe subscription link → 
 "Repeat weekly" in Google Calendar once the payment shows in Stripe (~2 min per student). If someone
 books but doesn't pay within a day, delete the booking.
 
-Prices: $40/lesson, billed every 4 weeks. 2 a week $320 (8), 3 a week $480 (12), 4 a week $640 (16).
+Prices: $40/lesson, paid 4 weeks at a time, renews until cancelled. 2 a week $320 (8), 3 $480 (12), 4 $640 (16), 5 $800 (20), 6 $960 (24).
 Lessons are 60 min.
 
 **Google Calendar booking page** (Calendar > Create > Appointment schedule): 60 min, her teaching
 hours, Google Meet on, "Check calendar for availability" on, and a buffer if wanted. Copy its public
 link into `BOOKING_URL` in assets/private.js.
 
-**Stripe**: three products, each with a recurring price every 4 weeks ($320 / $480 / $640). Make a
+**Stripe**: five products, each with a recurring price every 4 weeks ($320 / $480 / $640 / $800 / $960). Make a
 payment link for each and paste them into `STRIPE` in assets/private.js. Turn on the customer portal
 (Settings > Billing > Customer portal) so students can cancel from their receipt email.
 

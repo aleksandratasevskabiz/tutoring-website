@@ -7,14 +7,11 @@
 
   // ---- Fill these in once the accounts are set up (see README.md) ----
   var BOOKING_URL = '';                 // Google Calendar booking page link
-  var STRIPE = { 2: '', 3: '', 4: '' }; // Stripe payment link for each bundle
+  var STRIPE = { 2: '', 3: '', 4: '', 5: '', 6: '' }; // Stripe payment link per lessons-a-week option
   // ----------------------------------------------------------------------
 
-  var BUNDLES = [
-    { n: 2, price: 320, lessons: 8 },
-    { n: 3, price: 480, lessons: 12 },
-    { n: 4, price: 640, lessons: 16 }
-  ];
+  // $40 a lesson, paid for 4 weeks at a time (lessons a week x 4).
+  var BUNDLES = [2, 3, 4, 5, 6].map(function (n) { return { n: n, lessons: n * 4, price: n * 4 * 40 }; });
   var S = { bundle: 2, name: '', email: '', phone: '', agree: false };
   var root;
 
@@ -40,7 +37,7 @@
       return el('button', {
         type: 'button', class: 'su-opt', role: 'radio', 'aria-checked': String(on),
         onclick: function () { S.bundle = b.n; renderForm(); }
-      }, [el('span', null, [el('b', { text: b.n + ' lessons a week' }), el('small', { text: '$40 a lesson' })]), el('span', { class: 'mark', 'aria-hidden': 'true', text: on ? '✓' : '' })]);
+      }, [el('span', null, [el('b', { text: b.n + ' lessons a week' }), el('small', { text: b.lessons + ' lessons every 4 weeks · $' + b.price })]), el('span', { class: 'mark', 'aria-hidden': 'true', text: on ? '✓' : '' })]);
     }));
     function input(id, label, type, key, auto, help) {
       var i = el('input', { id: id, type: type, autocomplete: auto, value: S[key], oninput: function (e) { S[key] = e.target.value; } });
@@ -63,7 +60,8 @@
     root.appendChild(input('pv-phone', 'Phone (optional)', 'tel', 'phone', 'tel', 'With country code.'));
     root.appendChild(el('div', { class: 'su-note' }, [
       el('p', { text: 'Lessons cancelled or rescheduled less than 24 hours before they start are not refunded.' }),
-      el('p', { text: 'If something comes up, like a vacation or a new work schedule, either of us can move a weekly slot by agreeing in advance.' })
+      el('p', { text: 'If something comes up, like a vacation or a new work schedule, either of us can move a weekly slot by agreeing in advance.' }),
+      el('p', { text: 'You pay for 4 weeks of lessons at a time. It renews every 4 weeks until you cancel.' })
     ]));
     root.appendChild(el('label', { class: 'su-check' }, [agree, 'I agree to these lesson rules']));
     root.appendChild(err);
@@ -75,7 +73,7 @@
     var data = {
       'form-name': 'private-signup',
       name: S.name.trim(), email: S.email.trim(), phone: S.phone.trim(),
-      bundle: b.n + ' lessons a week, $40 a lesson',
+      bundle: b.n + ' a week, ' + b.lessons + ' lessons, $' + b.price + ' every 4 weeks',
       agreed_to_rules: 'yes',
       timezone: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })()
     };
@@ -106,8 +104,8 @@
       ]),
       el('li', null, [
         el('b', { text: 'Pay for your lessons' }),
-        el('p', { text: '$40 a lesson.' }),
-        linkBtn(STRIPE[b.n], 'Pay')
+        el('p', { text: '$' + b.price + ' for ' + b.lessons + ' lessons (4 weeks). Renews every 4 weeks until you cancel.' }),
+        linkBtn(STRIPE[b.n], 'Pay $' + b.price)
       ])
     ]));
     root.appendChild(el('p', { class: 'su-help', text: "You'll get a confirmation email with your Google Meet link. See you in class!" }));
