@@ -182,7 +182,7 @@
       ok: function () { return S.country ? '' : 'Choose your country.'; }
     },
     {
-      title: function () { return 'When could you take class?'; },
+      title: function () { return 'When are you free?'; },
       body: function () {
         var opts = BLOCKS.map(function (b) {
           var l = localBlock(b, S.zone);
@@ -193,7 +193,7 @@
           onclick: function () { S.noneWork = !S.noneWork; if (S.noneWork) S.blocks = []; render(); }
         }, [el('span', null, [el('b', { text: 'None of these work for me' }), el('small', { text: "Tell me in the last step" })]), el('span', { class: 'mark', 'aria-hidden': 'true', text: S.noneWork ? '✓' : '' })]);
         return [
-          el('p', { class: 'su-help', text: 'Tick every time that works. Shown in your time zone.' }),
+          el('p', { class: 'su-help', text: 'Tick every time that could work. Then the group picks a time that works for everyone.' }),
           el('p', { class: 'su-tz' }, [S.zone.replace(/_/g, ' ') + ' · ', el('button', { type: 'button', text: 'Change', onclick: function () { go(2); } })]),
           el('div', { class: 'su-opts' }, opts.concat([none]))
         ];
@@ -279,7 +279,7 @@
       var first = S.name.trim().split(' ')[0];
       var msg = isAdvanced()
         ? (S.plan === 'private' ? "I'll message you about private lessons in the next day or two." : "I'll let you know as soon as a group at your level opens.")
-        : "I'll message you by " + CLOSES + " with your class time and payment link. Nothing to pay until then.";
+        : "Next, the group picks a time that works for everyone. I'll message you by " + CLOSES + " with the time and your payment link. Nothing to pay until then.";
       root.appendChild(el('div', { class: 'su-done stack' }, [
         el('div', { class: 'big', 'aria-hidden': 'true', text: 'Ѓ' }),
         el('h2', { class: 'su-title', tabindex: '-1', text: "You're on the list" + (first ? ', ' + first : '') + '!' }),
