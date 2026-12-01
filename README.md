@@ -6,11 +6,12 @@ The site for the beginner Macedonian group classes (first group mid-February 202
 - `join/index.html`: the sign-up page only (the link to send interested people)
 - `private/index.html`: private lessons (free trial request form)
 - `assets/private.js`: the private lessons free trial form
-- `assets/theme-table.css`: optional second look (app branding). Load after styles.css to use it
-- `assets/styles.css`: look C, white / black / coral pink (#FFFFFF, #111111, #FF6F7D), Gabarito + Figtree
+- `assets/styles.css`: base layout and components
+- `assets/theme-pink.css`: the live look (hot pink #FF7AAC, black #121117, pale pink bands, Inter Tight + Inter). Loaded after styles.css on every page
+- `assets/aleksandra-headshot.jpg`: hero photo
 - `assets/form.js`: the 6-step sign-up form
 
-Preview: https://claude.ai/artifact/91vBiEB2mR5jkWNCtTNdK3 (sign-ups there are not sent anywhere)
+Preview: https://claude.ai/artifact/4tB1JCWRq43BvWSB6xBrbX (sign-ups there are not sent anywhere)
 
 ## How the form works
 
