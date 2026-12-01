@@ -74,5 +74,3 @@ h1 em, h2 em { background: none; color: var(--terracotta); font-style: italic; p
 .pv-next li { border: 1px solid var(--line); background: #FFFFFF; }
 .su-chip { border: 1px solid #D6CEC2; background: #FFFFFF; }
 .su-chip[aria-pressed="true"] { background: var(--terracotta); border-color: var(--terracotta); color: #FFFFFF; }
-.offer { border: 1px solid var(--line); background: var(--card); box-shadow: var(--soft-shadow); }
-.offer .tag { background: var(--coral); border: 0; }
