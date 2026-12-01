@@ -67,6 +67,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
   .stickers-cap { display: none; }
 }
 
+/* top nav + private lessons block */
+.topnav { display: flex; align-items: center; gap: 18px; }
+.topnav > a:not(.btn) { font-weight: 700; font-size: 15px; text-decoration: none; }
+.topnav > a:not(.btn):hover { text-decoration: underline; }
+@media (max-width: 520px) { .topnav { gap: 12px; } .topnav > a:not(.btn) { font-size: 14px; } .brand span { display: none; } }
+.private-cta { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
+.private-cta .stack { max-width: 640px; }
+
 /* hero photo */
 .hero-photo { margin: 0; justify-self: end; width: 100%; max-width: 420px; position: relative; }
 .hero-photo figcaption { position: absolute; left: 16px; bottom: 16px; background: var(--white); color: var(--black); border: 2px solid var(--black); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 14px; }
