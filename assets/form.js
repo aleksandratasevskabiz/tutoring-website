@@ -310,12 +310,16 @@
       var first = S.name.trim().split(' ')[0];
       var msg = isAdvanced()
         ? (S.plan === 'private' ? "I'll message you about private lessons in the next day or two." : "I'll let you know as soon as a group at your level opens.")
-        : "Next, the group picks a time that works for everyone. I'll message you by " + CLOSES + " with the time and your payment link. Nothing to pay until then.";
+        : null;
+      root.style.minHeight = '0px';
       root.appendChild(el('div', { class: 'su-done stack' }, [
         el('div', { class: 'big', 'aria-hidden': 'true', text: 'Ѓ' }),
         el('h2', { class: 'su-title', tabindex: '-1', text: "You're on the list" + (first ? ', ' + first : '') + '!' }),
-        el('p', { text: msg }),
-        el('p', { class: 'su-help', text: 'Па се гледаме! (pa se gledame, see you soon)' })
+        msg ? el('p', { text: msg }) : el('ol', { class: 'su-next' }, [
+          el('li', { text: "I'll reach out once the group is formed." }),
+          el('li', { text: 'You pay to confirm your spot.' }),
+          el('li', { text: 'We start classes in mid-February.' })
+        ])
       ]));
       return;
     }
@@ -343,7 +347,7 @@
 
   // Keep the card the same height on every step: measure each step once, use the tallest.
   function lockHeight() {
-    if (!root) return;
+    if (!root || step >= TOTAL) return;
     var keep = step, keepPhone = S.phone, max = 0;
     root.style.minHeight = '0px';
     for (var i = 0; i < TOTAL; i++) { step = i; render(); max = Math.max(max, root.offsetHeight); }

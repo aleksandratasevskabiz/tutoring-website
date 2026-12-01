@@ -224,3 +224,8 @@ h1 em, h2 em { font-style: normal; background: var(--coral); color: var(--black)
 /* More space between nav items */
 .topnav { gap: 36px; }
 @media (max-width: 420px) { .topnav { gap: 18px; } }
+
+/* Smaller thank-you card */
+.signup .su-done { gap: 12px; padding-block: 8px; }
+.su-done .big { width: 64px; height: 64px; font-size: 36px; border-radius: 18px; }
+.su-next { margin: 0 auto; padding-left: 22px; text-align: left; display: grid; gap: 6px; }
