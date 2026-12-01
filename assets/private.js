@@ -40,7 +40,7 @@
       return el('button', {
         type: 'button', class: 'su-opt', role: 'radio', 'aria-checked': String(on),
         onclick: function () { S.bundle = b.n; renderForm(); }
-      }, [el('span', null, [el('b', { text: b.n + ' lessons a week' }), el('small', { text: '$' + b.price + ' every 4 weeks · ' + b.lessons + ' lessons' })]), el('span', { class: 'mark', 'aria-hidden': 'true', text: on ? '✓' : '' })]);
+      }, [el('span', null, [el('b', { text: b.n + ' lessons a week' }), el('small', { text: '$40 a lesson' })]), el('span', { class: 'mark', 'aria-hidden': 'true', text: on ? '✓' : '' })]);
     }));
     function input(id, label, type, key, auto, help) {
       var i = el('input', { id: id, type: type, autocomplete: auto, value: S[key], oninput: function (e) { S[key] = e.target.value; } });
@@ -63,8 +63,7 @@
     root.appendChild(input('pv-phone', 'Phone (optional)', 'tel', 'phone', 'tel', 'With country code.'));
     root.appendChild(el('div', { class: 'su-note' }, [
       el('p', { text: 'Lessons cancelled or rescheduled less than 24 hours before they start are not refunded.' }),
-      el('p', { text: 'If something comes up, like a vacation or a new work schedule, either of us can move a weekly slot by agreeing in advance.' }),
-      el('p', { text: 'Your bundle renews every 4 weeks until you cancel.' })
+      el('p', { text: 'If something comes up, like a vacation or a new work schedule, either of us can move a weekly slot by agreeing in advance.' })
     ]));
     root.appendChild(el('label', { class: 'su-check' }, [agree, 'I agree to these lesson rules']));
     root.appendChild(err);
@@ -76,7 +75,7 @@
     var data = {
       'form-name': 'private-signup',
       name: S.name.trim(), email: S.email.trim(), phone: S.phone.trim(),
-      bundle: b.n + ' a week, $' + b.price + ' every 4 weeks',
+      bundle: b.n + ' lessons a week, $40 a lesson',
       agreed_to_rules: 'yes',
       timezone: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })()
     };
@@ -106,9 +105,9 @@
         linkBtn(BOOKING_URL, 'Pick my times')
       ]),
       el('li', null, [
-        el('b', { text: 'Pay for your bundle' }),
-        el('p', { text: '$' + b.price + ' for ' + b.lessons + ' lessons. Renews every 4 weeks until you cancel.' }),
-        linkBtn(STRIPE[b.n], 'Pay $' + b.price)
+        el('b', { text: 'Pay for your lessons' }),
+        el('p', { text: '$40 a lesson.' }),
+        linkBtn(STRIPE[b.n], 'Pay')
       ])
     ]));
     root.appendChild(el('p', { class: 'su-help', text: "You'll get a confirmation email with your Google Meet link. See you in class!" }));
