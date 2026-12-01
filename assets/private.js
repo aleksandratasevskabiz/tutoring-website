@@ -10,7 +10,8 @@
     ['few-words', 'A few words', 'Greetings, maybe the alphabet'],
     ['conversational', 'Simple conversations', 'I can introduce myself and chat']
   ];
-  var S = { level: '', name: '', email: '', phone: '', whatsapp: true, free: '',
+  var PER_WEEK = ['2', '3', '4', '5', '6', 'Not sure yet'];
+  var S = { level: '', perWeek: '', name: '', email: '', phone: '', whatsapp: true, free: '',
     zone: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; } })() };
   function allZones() {
     var z = [];
@@ -59,6 +60,7 @@
     var btn = el('button', { type: 'button', class: 'btn', text: 'Book my free trial' });
     btn.addEventListener('click', function () {
       if (!S.level) { err.textContent = 'Pick your level.'; return; }
+      if (!S.perWeek) { err.textContent = 'Pick how many lessons a week.'; return; }
       if (S.name.trim().length < 2) { err.textContent = 'Add your name.'; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email.trim())) { err.textContent = 'That email looks incomplete. Check it and try again.'; return; }
       if (S.free.trim().length < 2) { err.textContent = "Tell me roughly when you're free."; return; }
@@ -68,6 +70,11 @@
     root.appendChild(el('h2', { class: 'su-title', text: 'Tell me about you' }));
     root.appendChild(el('p', { class: 'su-label', text: 'How much Macedonian do you know?' }));
     root.appendChild(opts);
+    root.appendChild(el('p', { class: 'su-label', text: 'How many lessons a week?' }));
+    root.appendChild(el('div', { class: 'su-chips', role: 'radiogroup', 'aria-label': 'Lessons a week' }, PER_WEEK.map(function (n) {
+      return el('button', { type: 'button', class: 'su-chip su-chip-day', role: 'radio', 'aria-checked': String(S.perWeek === n), 'aria-pressed': String(S.perWeek === n), text: n, onclick: function () { S.perWeek = n; renderForm(); } });
+    })));
+    root.appendChild(el('p', { class: 'su-help', text: '$40 a lesson. We can change it after the trial.' }));
     root.appendChild(field('pv-name', 'Your name', 'text', 'name', 'name'));
     root.appendChild(field('pv-email', 'Email', 'email', 'email', 'email'));
     root.appendChild(field('pv-phone', 'Phone (optional)', 'tel', 'phone', 'tel', 'With country code.'));
@@ -87,6 +94,7 @@
       name: S.name.trim(), email: S.email.trim(), phone: S.phone.trim(),
       whatsapp: S.whatsapp ? 'yes' : 'no',
       level: lv ? lv[1] : '',
+      lessons_per_week: S.perWeek,
       free_times: S.free.trim(),
       timezone: S.zone
     };
