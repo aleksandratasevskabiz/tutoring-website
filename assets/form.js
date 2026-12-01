@@ -91,7 +91,7 @@
   /* ---------- state ---------- */
   var zone = detectZone();
   var S = {
-    level: '', plan: '', country: guessCountry(zone), zone: zone,
+    level: '', plan: '', billing: 'monthly', country: guessCountry(zone), zone: zone,
     days: [], parts: [], open: [], name: '', email: '', phone: '', whatsapp: true, notes: ''
   };
   var step = 0;
@@ -154,7 +154,13 @@
         return [el('div', { class: 'su-opts', role: 'radiogroup', 'aria-label': 'Classes per week' }, [
           choice('plan', '2-a-week', '2 classes a week', '$180 every 4 weeks · $22.50 a class'),
           choice('plan', '3-a-week', '3 classes a week', '$240 every 4 weeks · $20 a class, save $2.50 a class')
-        ]), el('p', { class: 'su-help', text: "You pay nothing today." })];
+        ]),
+        el('p', { class: 'su-label', text: 'How do you want to pay?' }),
+        el('div', { class: 'su-opts', role: 'radiogroup', 'aria-label': 'How you pay' }, [
+          choice('billing', 'monthly', 'Every 4 weeks', S.plan === '3-a-week' ? '$240 every 4 weeks' : S.plan === '2-a-week' ? '$180 every 4 weeks' : 'Pay as you go'),
+          choice('billing', '3plus1', 'Pay 3 months, get the 4th free', S.plan === '3-a-week' ? '$720 for 16 weeks · $15 a class' : S.plan === '2-a-week' ? '$540 for 16 weeks · $16.88 a class' : 'Pay for 12 weeks, get 16 weeks of classes')
+        ]),
+        el('p', { class: 'su-help', text: "You pay nothing today." })];
       },
       ok: function () { return S.plan ? '' : 'Pick one to continue.'; }
     },
@@ -241,7 +247,7 @@
         var chosen = chosenDays() + ' · ' + chosenParts().map(partRange).join(', ');
         var rows = [
           ['Level', { beginner: 'Complete beginner', 'few-words': 'A few words', conversational: 'Simple conversations' }[S.level]],
-          ['Plan', { '2-a-week': '2 classes a week, $180 / 4 weeks', '3-a-week': '3 classes a week, $240 / 4 weeks', private: 'Private lessons', 'later-group': 'A later group at my level' }[S.plan]],
+          ['Plan', { '2-a-week': '2 classes a week, $180 / 4 weeks', '3-a-week': '3 classes a week, $240 / 4 weeks', private: 'Private lessons', 'later-group': 'A later group at my level' }[S.plan] + (!isAdvanced() && S.billing === '3plus1' ? ' · 3 months upfront, 4th free' : '')],
           ['Times', chosen],
           ['Contact', S.name + ' · ' + S.email + ' · ' + S.phone.trim()]
         ];
@@ -269,6 +275,7 @@
       whatsapp: S.whatsapp ? 'yes' : 'no',
       level: S.level,
       plan: S.plan,
+      billing: isAdvanced() ? '' : (S.billing === '3plus1' ? 'Pay 3 months upfront, 4th month free' : 'Every 4 weeks'),
       country: countryName(S.country),
       timezone: S.zone,
       days_their_time: chosenDays(),

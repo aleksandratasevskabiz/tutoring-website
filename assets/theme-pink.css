@@ -61,3 +61,5 @@ h1 em, h2 em { background: none; color: var(--black); font-style: normal; paddin
 
 .top { border-bottom: 1px solid var(--line); }
 .top .btn { box-shadow: none; }
+.offer { border: 2px solid var(--black); border-radius: 12px; background: var(--white); }
+.offer .tag { background: var(--black); color: var(--white); border: 0; border-radius: 6px; }
