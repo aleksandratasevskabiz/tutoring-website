@@ -99,7 +99,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
 @media (max-width: 900px) { .reviews { grid-template-columns: minmax(0, 1fr); } }
 .review { margin: 0; border: 2px solid var(--black); border-radius: 22px; padding: 22px; display: grid; gap: 12px; box-shadow: 5px 5px 0 var(--coral); }
-.review:nth-child(2) { box-shadow: 5px 5px 0 var(--black); }
+.review:nth-child(2n) { box-shadow: 5px 5px 0 var(--black); }
 .review blockquote { margin: 0; font-size: 16px; }
 .review figcaption { font-size: 14px; font-weight: 600; }
 .review .stars { color: var(--coral); letter-spacing: 2px; font-size: 18px; -webkit-text-stroke: 1px var(--black); }

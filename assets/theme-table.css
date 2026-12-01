@@ -45,7 +45,7 @@ h1 em, h2 em { background: none; color: var(--terracotta); font-style: italic; p
 .plan .price { font-weight: 600; }
 
 .review { border: 1px solid var(--line); background: var(--card); box-shadow: var(--soft-shadow); }
-.review:nth-child(2) { box-shadow: var(--soft-shadow); }
+.review:nth-child(2n) { box-shadow: var(--soft-shadow); }
 .review .stars { color: var(--coral); -webkit-text-stroke: 0; }
 .review blockquote { font-family: var(--display); font-size: 18px; line-height: 1.4; }
 
