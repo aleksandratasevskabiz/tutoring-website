@@ -1,6 +1,6 @@
 /* Private lessons: request a free trial lesson. In the trial we agree on lesson times and how many
    a week; she sends the payment link after that by hand.
-   Sends to Netlify Forms (form name "private-signup"); see README.md.
+   Emails each request to her through FormSubmit; see README.md.
    Set window.SIGNUP_PREVIEW = true to skip sending (used for previews). */
 (function () {
   'use strict';
@@ -87,24 +87,35 @@
     root.appendChild(el('div', { class: 'su-nav' }, [el('span'), btn]));
   }
 
+  // Requests are emailed to her through FormSubmit (formsubmit.co). See README.md.
+  var FORM_EMAIL = 'aleksandratasevskabiz@gmail.com';
   function send(btn, err) {
     var lv = LEVELS.filter(function (l) { return l[0] === S.level; })[0];
     var data = {
-      'form-name': 'private-signup',
-      name: S.name.trim(), email: S.email.trim(), phone: S.phone.trim(),
-      whatsapp: S.whatsapp ? 'yes' : 'no',
-      level: lv ? lv[1] : '',
-      lessons_per_week: S.perWeek,
-      free_times: S.free.trim(),
-      timezone: S.zone
+      _subject: 'New free trial request: ' + S.name.trim(),
+      _template: 'table',
+      _replyto: S.email.trim(),
+      'Name': S.name.trim(),
+      'Email': S.email.trim(),
+      'Phone': S.phone.trim(),
+      'WhatsApp': S.whatsapp ? 'yes' : 'no',
+      'Level': lv ? lv[1] : '',
+      'Lessons a week': S.perWeek,
+      'Usually free': S.free.trim(),
+      'Time zone': S.zone
     };
     btn.disabled = true; btn.textContent = 'Sending…';
     if (window.SIGNUP_PREVIEW) { setTimeout(renderDone, 300); return; }
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); renderDone(); })
+    fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (d && String(d.success) === 'false') throw new Error(d.message); renderDone(); })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Book my free trial';
-        err.textContent = "That didn't go through. Check your connection and try again.";
+        err.textContent = "That didn't go through. Check your connection and try again. If it keeps failing, email me at " + FORM_EMAIL + '.';
       });
   }
 

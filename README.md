@@ -19,17 +19,23 @@ tap-chips like her reference screenshot: Morning (6-9, 9-12), Afternoon (12-15, 
 21-24), Night (0-3, 3-6), then Mon to Sun. Times are in the visitor's own time zone (`GROUPS` in form.js),
 so it looks the same everywhere. Each sign-up records their days, their times, and the same times in Skopje time.
 
-Sign-ups go to **Netlify Forms** (form name `group-signup`). There's nothing to set up for this: Netlify finds the
-hidden form in the HTML on deploy. Turn on email notifications in Netlify: Forms > group-signup >
-Form notifications > Email. Export the list to CSV from there to open in Google Sheets.
+Both forms email every sign-up to **aleksandratasevskabiz@gmail.com** through **FormSubmit**
+(formsubmit.co, free, no account). The address is `FORM_EMAIL` at the top of the send code in
+`assets/form.js` and `assets/private.js`.
+
+**One-time activation:** after the site is live, fill in one form yourself. FormSubmit emails an
+"Activate form" link to the inbox; click it. Until then sign-ups are not delivered. The emails come
+as a table, with the subject "New group sign-up: Name" or "New free trial request: Name", and
+Reply goes straight to the student. Check spam the first time.
 
 Add `?from=tiktok` (or any word) to a link to see where people came from, in the `came_from` column.
 
-## Going live
+## Going live (Hostinger)
 
-1. Drag the whole `website` folder onto https://app.netlify.com/drop (free account).
-2. Turn on email notifications for the form (above).
-3. Optional: connect a domain in Netlify > Domain settings.
+1. hPanel > Websites > File Manager > `public_html`. Upload `index.html` and the `join`, `private`
+   and `assets` folders (not README.md).
+2. Open the live site, send one test sign-up, click the activation link in the email (above).
+3. Send a second test from each form and check both emails arrive.
 
 ## Things to change by hand later
 
@@ -39,7 +45,7 @@ Add `?from=tiktok` (or any word) to a link to see where people came from, in the
 ## Private lessons (free trial first)
 
 Flow: the student fills in the free trial form on the private page (level, name, email, phone,
-WhatsApp, when they're usually free, time zone; emails her via Netlify) → she messages them to set a
+WhatsApp, lessons a week, when they're usually free, time zone; emailed to her via FormSubmit) → she messages them to set a
 time → in the free trial they agree on lesson times and how many a week → she sends a Stripe payment
 link by hand.
 
@@ -53,5 +59,4 @@ Billing > Customer portal) so students can cancel from their receipt email. Less
 at the trial: cancelled or moved less than 24h ahead is not refunded; slots can be moved by agreeing
 in advance.
 
-**Emails to her**: in Netlify, Forms > private-signup (and group-signup) > Form notifications > Email
-to aleksandratasevskabiz@gmail.com.
+**Emails to her**: see "How the form works" above (FormSubmit).

@@ -259,33 +259,45 @@
   function chosenParts() { return PARTS.filter(function (pt) { return S.parts.indexOf(pt.id) > -1; }); }
 
   /* ---------- send ---------- */
+  // Sign-ups are emailed to her through FormSubmit (formsubmit.co). See README.md.
+  var FORM_EMAIL = 'aleksandratasevskabiz@gmail.com';
   function payload() {
     var params = new URLSearchParams(location.search);
+    var levels = { beginner: 'Complete beginner', 'few-words': 'A few words', conversational: 'Simple conversations' };
+    var plans = { '2-a-week': '2 classes a week, $200 a month', '3-a-week': '3 classes a week (2 + 1 speaking), $250 a month', private: 'Wants private lessons', 'later-group': 'Wants a later group at their level' };
     return {
-      'form-name': 'group-signup',
-      name: S.name.trim(),
-      email: S.email,
-      phone: S.phone.trim(),
-      whatsapp: S.whatsapp ? 'yes' : 'no',
-      level: S.level,
-      plan: S.plan,
-      country: countryName(S.country),
-      timezone: S.zone,
-      days_their_time: chosenDays(),
-      times_their_time: chosenParts().map(function (pt) { return pt.group + ' ' + partRange(pt); }).join(' | '),
-      times_skopje: chosenParts().map(function (pt) { return partRange(pt) + ' = ' + skopjeHour(S.zone, pt.start) + ' to ' + skopjeHour(S.zone, pt.end) + ' Skopje'; }).join(' | '),
-      notes: S.notes.trim(),
-      came_from: params.get('from') || (location.pathname.indexOf('join') > -1 ? 'join link' : 'homepage')
+      _subject: 'New group sign-up: ' + S.name.trim(),
+      _template: 'table',
+      _replyto: S.email,
+      'Name': S.name.trim(),
+      'Email': S.email,
+      'Phone': S.phone.trim(),
+      'WhatsApp': S.whatsapp ? 'yes' : 'no',
+      'Level': levels[S.level] || S.level,
+      'Plan': plans[S.plan] || S.plan,
+      'Country': countryName(S.country),
+      'Time zone': S.zone,
+      'Days (their time)': chosenDays(),
+      'Times (their time)': chosenParts().map(function (pt) { return pt.group + ' ' + partRange(pt); }).join(' | '),
+      'Times in Skopje': chosenParts().map(function (pt) { return partRange(pt) + ' = ' + skopjeHour(S.zone, pt.start) + ' to ' + skopjeHour(S.zone, pt.end) + ' Skopje'; }).join(' | '),
+      'Notes': S.notes.trim(),
+      'Came from': params.get('from') || (location.pathname.indexOf('join') > -1 ? 'join link' : 'homepage')
     };
   }
+
   function send(btn, err) {
     btn.disabled = true; btn.textContent = 'Sending…';
     if (window.SIGNUP_PREVIEW) { setTimeout(function () { step = TOTAL; render(); }, 400); return; }
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(payload()).toString() })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); step = TOTAL; render(); })
+    fetch('https://formsubmit.co/ajax/' + FORM_EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload())
+    })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { if (d && String(d.success) === 'false') throw new Error(d.message); step = TOTAL; render(); })
       .catch(function () {
         btn.disabled = false; btn.textContent = 'Save my spot';
-        err.textContent = "That didn't go through. Check your connection and try again. If it keeps failing, message me on TikTok @macedonianwithaleksandra.";
+        err.textContent = "That didn't go through. Check your connection and try again. If it keeps failing, email me at " + FORM_EMAIL + '.';
       });
   }
 
