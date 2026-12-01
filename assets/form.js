@@ -148,7 +148,7 @@
               choice('plan', 'private', 'Private lessons with me', '1-on-1, at your level'),
               choice('plan', 'later-group', 'A later group at my level', "I'll let you know when one opens")
             ]),
-            S.plan === 'private' ? el('p', { class: 'su-note', html: 'You can book straight away on <a href="' + PRIVATE + '">my private lessons page</a>, or finish this form and I’ll message you.' }) : null
+            S.plan === 'private' ? el('p', { class: 'su-note', html: 'You can book a free trial on <a href="' + PRIVATE + '">my private lessons page</a>, or finish this form and I’ll message you.' }) : null
           ];
         }
         return [el('div', { class: 'su-opts', role: 'radiogroup', 'aria-label': 'Classes per week' }, [

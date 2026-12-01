@@ -4,8 +4,8 @@ The site for the beginner Macedonian group classes (first group mid-February 202
 
 - `index.html`: the homepage (link in bio)
 - `join/index.html`: the sign-up page only (the link to send interested people)
-- `private/index.html`: private lessons (bundle, rules, then booking page and Stripe link)
-- `assets/private.js`: the private lessons form. **Put the booking page link and the 3 Stripe links at the top of this file.**
+- `private/index.html`: private lessons (free trial request form)
+- `assets/private.js`: the private lessons free trial form
 - `assets/theme-table.css`: optional second look (app branding). Load after styles.css to use it
 - `assets/styles.css`: look C, white / black / coral pink (#FFFFFF, #111111, #FF6F7D), Gabarito + Figtree
 - `assets/form.js`: the 6-step sign-up form
@@ -36,23 +36,21 @@ Add `?from=tiktok` (or any word) to a link to see where people came from, in the
 - Sign-up deadline: "February 1" in index.html and `CLOSES` in form.js
 - Time chips: `GROUPS` in form.js
 
-## Private lessons (option 1: Google Calendar + Stripe, no code)
+## Private lessons (free trial first)
 
-Flow: bundle + rules checkbox on the site (emails her) → Google Calendar booking page (student books
-their first week, one booking per weekly slot) → Stripe subscription link → she sets each booking to
-"Repeat weekly" in Google Calendar once the payment shows in Stripe (~2 min per student). If someone
-books but doesn't pay within a day, delete the booking.
+Flow: the student fills in the free trial form on the private page (level, name, email, phone,
+WhatsApp, when they're usually free, time zone; emails her via Netlify) → she messages them to set a
+time → in the free trial they agree on lesson times and how many a week → she sends a Stripe payment
+link by hand.
 
-Prices: $40/lesson, paid 4 weeks at a time, renews until cancelled. 2 a week $320 (8), 3 $480 (12), 4 $640 (16), 5 $800 (20), 6 $960 (24).
-Lessons are 60 min.
+Prices: $40/lesson, paid 4 weeks at a time, renews until cancelled. 2 a week $320 (8), 3 $480 (12),
+4 $640 (16), 5 $800 (20), 6 $960 (24). Lessons are 60 min. No calendar booking page.
 
-**Google Calendar booking page** (Calendar > Create > Appointment schedule): 60 min, her teaching
-hours, Google Meet on, "Check calendar for availability" on, and a buffer if wanted. Copy its public
-link into `BOOKING_URL` in assets/private.js.
-
-**Stripe**: five products, each with a recurring price every 4 weeks ($320 / $480 / $640 / $800 / $960). Make a
-payment link for each and paste them into `STRIPE` in assets/private.js. Turn on the customer portal
-(Settings > Billing > Customer portal) so students can cancel from their receipt email.
+**Stripe**: five products, each with a recurring price every 4 weeks ($320 / $480 / $640 / $800 / $960),
+one payment link each, kept handy to send after the trial. Turn on the customer portal (Settings >
+Billing > Customer portal) so students can cancel from their receipt email. Lesson rules to tell them
+at the trial: cancelled or moved less than 24h ahead is not refunded; slots can be moved by agreeing
+in advance.
 
 **Emails to her**: in Netlify, Forms > private-signup (and group-signup) > Form notifications > Email
 to aleksandratasevskabiz@gmail.com.
