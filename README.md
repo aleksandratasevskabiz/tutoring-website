@@ -14,10 +14,10 @@ Preview: https://claude.ai/artifact/91vBiEB2mR5jkWNCtTNdK3 (sign-ups there are n
 
 ## How the form works
 
-Steps: level, plan, country and time zone, when they're free, contact, notes. "When are you free" is
-days (Mon to Sun) plus parts of the day in the visitor's own time (`PARTS` in form.js: early morning
-5-8 am, morning 8-11, midday 11-2, afternoon 2-5, evening 5-8, night 8-11 pm). It looks the same in
-every time zone. Each sign-up records their days, their times, and the same times in Skopje time.
+Steps: level, plan, country and time zone, when they're free, contact, notes. "When can you take lessons?" is
+tap-chips like her reference screenshot: Morning (6-9, 9-12), Afternoon (12-15, 15-18), Evening (18-21,
+21-24), Night (0-3, 3-6), then Mon to Sun. Times are in the visitor's own time zone (`GROUPS` in form.js),
+so it looks the same everywhere. Each sign-up records their days, their times, and the same times in Skopje time.
 
 Sign-ups go to **Netlify Forms** (form name `group-signup`). There's nothing to set up for this: Netlify finds the
 hidden form in the HTML on deploy. Turn on email notifications in Netlify: Forms > group-signup >
@@ -34,7 +34,7 @@ Add `?from=tiktok` (or any word) to a link to see where people came from, in the
 ## Things to change by hand later
 
 - Sign-up deadline: "February 1" in index.html and `CLOSES` in form.js
-- Parts of the day: `PARTS` in form.js
+- Time chips: `GROUPS` in form.js
 
 ## Private lessons (option 1: Google Calendar + Stripe, no code)
 

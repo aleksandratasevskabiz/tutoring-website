@@ -17,16 +17,22 @@
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   // Days and parts of the day the visitor picks, always in their own time zone.
   var WEEK = [['mon', 'Mon'], ['tue', 'Tue'], ['wed', 'Wed'], ['thu', 'Thu'], ['fri', 'Fri'], ['sat', 'Sat'], ['sun', 'Sun']];
-  var PARTS = [
-    { id: 'early', label: 'Early morning', start: 5, end: 8 },
-    { id: 'morning', label: 'Morning', start: 8, end: 11 },
-    { id: 'midday', label: 'Midday', start: 11, end: 14 },
-    { id: 'afternoon', label: 'Afternoon', start: 14, end: 17 },
-    { id: 'evening', label: 'Evening', start: 17, end: 20 },
-    { id: 'night', label: 'Night', start: 20, end: 23 }
+  var GROUPS = [
+    { id: 'morning', label: 'Morning', icon: 'sunrise', ranges: [[6, 9], [9, 12]] },
+    { id: 'afternoon', label: 'Afternoon', icon: 'sun', ranges: [[12, 15], [15, 18]] },
+    { id: 'evening', label: 'Evening', icon: 'sunset', ranges: [[18, 21], [21, 24]] },
+    { id: 'night', label: 'Night', icon: 'moon', ranges: [[0, 3], [3, 6]] }
   ];
+  var PARTS = [];
+  GROUPS.forEach(function (g) { g.ranges.forEach(function (r) { PARTS.push({ id: r[0] + '-' + r[1], group: g.label, start: r[0], end: r[1] }); }); });
+  var ICONS = {
+    sunrise: '<path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 7V4M5.6 10.6 4 9M18.4 10.6 20 9"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    sunset: '<path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 4v3M9.5 5.5 12 3l2.5 2.5M5.6 10.6 4 9M18.4 10.6 20 9M7 21h10"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
+  };
   function hourText(h) { var x = h % 24; return (x % 12 === 0 ? 12 : x % 12) + (x < 12 ? ' am' : ' pm'); }
-  function partRange(pt) { return hourText(pt.start) + ' to ' + hourText(pt.end); }
+  function partRange(pt) { return pt.start + '-' + pt.end; }
   // A local hour in the visitor's zone, as Skopje time (UTC+1 in February).
   function skopjeHour(zone, h) {
     var probe = new Date(Date.UTC(2027, 1, 17, 12));
@@ -165,34 +171,45 @@
       ok: function () { return S.country ? '' : 'Choose your country.'; }
     },
     {
-      title: function () { return 'When are you free?'; },
+      title: function () { return 'When can you take lessons?'; },
       body: function () {
-        var days = el('div', { class: 'su-days', role: 'group', 'aria-label': 'Days' }, WEEK.map(function (d) {
-          var on = S.days.indexOf(d[0]) > -1;
-          return el('button', { type: 'button', class: 'su-day', 'aria-pressed': String(on), text: d[1], onclick: function () {
-            var i = S.days.indexOf(d[0]); if (i > -1) S.days.splice(i, 1); else S.days.push(d[0]); render();
+        function toggle(list, id) { var i = S[list].indexOf(id); if (i > -1) S[list].splice(i, 1); else S[list].push(id); }
+        var chips = [];
+        GROUPS.forEach(function (g) {
+          var ids = g.ranges.map(function (r) { return r[0] + '-' + r[1]; });
+          var all = ids.every(function (id) { return S.parts.indexOf(id) > -1; });
+          var gb = el('button', { type: 'button', class: 'su-chip su-chip-group', 'aria-pressed': String(all), onclick: function () {
+            ids.forEach(function (id) { var i = S.parts.indexOf(id); if (all && i > -1) S.parts.splice(i, 1); if (!all && i < 0) S.parts.push(id); });
+            render();
           } });
-        }));
-        var parts = PARTS.map(function (pt) { return choice('parts', pt.id, pt.label, partRange(pt), true); });
+          gb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ICONS[g.icon] + '</svg>';
+          gb.appendChild(document.createTextNode(g.label));
+          chips.push(gb);
+          ids.forEach(function (id) {
+            chips.push(el('button', { type: 'button', class: 'su-chip', 'aria-pressed': String(S.parts.indexOf(id) > -1), 'aria-label': g.label + ' ' + id, text: id, onclick: function () { toggle('parts', id); render(); } }));
+          });
+        });
+        var days = WEEK.map(function (d) {
+          return el('button', { type: 'button', class: 'su-chip su-chip-day', 'aria-pressed': String(S.days.indexOf(d[0]) > -1), text: d[1], onclick: function () { toggle('days', d[0]); render(); } });
+        });
         return [
-          el('p', { class: 'su-help', text: 'Pick every day and time that could work, in your own time. Then the group picks a time that works for everyone.' }),
+          el('p', { class: 'su-label', text: 'Times' }),
+          el('div', { class: 'su-chips', role: 'group', 'aria-label': 'Times' }, chips),
           el('p', { class: 'su-label', text: 'Days' }),
-          days,
-          el('p', { class: 'su-label', text: 'Time of day' }),
-          el('div', { class: 'su-opts' }, parts),
-          el('p', { class: 'su-tz' }, ['Your time zone: ' + S.zone.replace(/_/g, ' ') + ' · ', el('button', { type: 'button', text: 'Change', onclick: function () { go(2); } })])
+          el('div', { class: 'su-chips', role: 'group', 'aria-label': 'Days' }, days),
+          el('p', { class: 'su-tz' }, ['Times are in your time zone: ' + S.zone.replace(/_/g, ' ') + ' · ', el('button', { type: 'button', text: 'Change', onclick: function () { go(2); } })])
         ];
       },
       ok: function () {
+        if (!S.parts.length) return 'Pick at least one time.';
         if (!S.days.length) return 'Pick at least one day.';
-        if (!S.parts.length) return 'Pick at least one time of day.';
         return '';
       }
     },
     {
       title: function () { return 'Anything you want me to know?'; },
       body: function () {
-        var chosen = chosenDays() + ' · ' + chosenParts().map(function (pt) { return pt.label.toLowerCase() + ' (' + partRange(pt) + ')'; }).join(', ');
+        var chosen = chosenDays() + ' · ' + chosenParts().map(partRange).join(', ');
         var rows = [
           ['Level', { beginner: 'Complete beginner', 'few-words': 'A few words', conversational: 'Simple conversations' }[S.level]],
           ['Plan', { '2-a-week': '2 classes a week, $180 / 4 weeks', '3-a-week': '3 classes a week, $240 / 4 weeks', private: 'Private lessons', 'later-group': 'A later group at my level' }[S.plan]],
@@ -226,8 +243,8 @@
       country: countryName(S.country),
       timezone: S.zone,
       days_their_time: chosenDays(),
-      times_their_time: chosenParts().map(function (pt) { return pt.label + ' ' + partRange(pt); }).join(' | '),
-      times_skopje: chosenParts().map(function (pt) { return pt.label + ' = ' + skopjeHour(S.zone, pt.start) + ' to ' + skopjeHour(S.zone, pt.end) + ' Skopje'; }).join(' | '),
+      times_their_time: chosenParts().map(function (pt) { return pt.group + ' ' + partRange(pt); }).join(' | '),
+      times_skopje: chosenParts().map(function (pt) { return partRange(pt) + ' = ' + skopjeHour(S.zone, pt.start) + ' to ' + skopjeHour(S.zone, pt.end) + ' Skopje'; }).join(' | '),
       notes: S.notes.trim(),
       came_from: params.get('from') || (location.pathname.indexOf('join') > -1 ? 'join link' : 'homepage')
     };
