@@ -43,8 +43,9 @@ WhatsApp, when they're usually free, time zone; emails her via Netlify) → she 
 time → in the free trial they agree on lesson times and how many a week → she sends a Stripe payment
 link by hand.
 
-Prices: $40/lesson, paid 4 weeks at a time, renews until cancelled. 2 a week $320 (8), 3 $480 (12),
-4 $640 (16), 5 $800 (20), 6 $960 (24). Lessons are 60 min. No calendar booking page.
+Prices: $40/lesson, paid monthly (lessons a week x 4), renews until cancelled. 2 a week $320 (8), 3 $480 (12),
+4 $640 (16), 5 $800 (20), 6 $960 (24).
+Group classes: 2 a week $200 a month (8 classes), 3 a week $250 a month (12 classes). Lessons are 60 min. No calendar booking page.
 
 **Stripe**: five products, each with a recurring price every 4 weeks ($320 / $480 / $640 / $800 / $960),
 one payment link each, kept handy to send after the trial. Turn on the customer portal (Settings >
