@@ -32,7 +32,13 @@
     moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'
   };
   function hourText(h) { var x = h % 24; return (x % 12 === 0 ? 12 : x % 12) + (x < 12 ? ' am' : ' pm'); }
-  function partRange(pt) { return pt.start + '-' + pt.end; }
+  // 12-hour label for a range, e.g. "6-9 am", "9 am-12 pm", "9 pm-12 am".
+  function rangeLabel(start, end) {
+    function h12(h) { var x = h % 24; return x % 12 === 0 ? 12 : x % 12; }
+    var sp = start % 24 < 12 ? 'am' : 'pm', ep = end % 24 < 12 ? 'am' : 'pm';
+    return sp === ep ? h12(start) + '-' + h12(end) + ' ' + ep : h12(start) + ' ' + sp + '-' + h12(end) + ' ' + ep;
+  }
+  function partRange(pt) { return rangeLabel(pt.start, pt.end); }
   // A local hour in the visitor's zone, as Skopje time (UTC+1 in February).
   function skopjeHour(zone, h) {
     var probe = new Date(Date.UTC(2027, 1, 17, 12));
@@ -189,7 +195,8 @@
           gb.appendChild(document.createTextNode(g.label));
           chips.push(gb);
           if (open) ids.forEach(function (id) {
-            chips.push(el('button', { type: 'button', class: 'su-chip', 'aria-pressed': String(S.parts.indexOf(id) > -1), 'aria-label': g.label + ' ' + id, text: id, onclick: function () { toggle('parts', id); render(); } }));
+            var lab = rangeLabel(+id.split('-')[0], +id.split('-')[1]);
+            chips.push(el('button', { type: 'button', class: 'su-chip', 'aria-pressed': String(S.parts.indexOf(id) > -1), 'aria-label': g.label + ' ' + lab, text: lab, onclick: function () { toggle('parts', id); render(); } }));
           });
         });
         var days = WEEK.map(function (d) {
