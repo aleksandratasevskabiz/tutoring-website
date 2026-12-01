@@ -152,8 +152,8 @@
           ];
         }
         return [el('div', { class: 'su-opts', role: 'radiogroup', 'aria-label': 'Classes per week' }, [
-          choice('plan', '2-a-week', '2 classes a week', '$200 a month · $25 a class'),
-          choice('plan', '3-a-week', '3 classes a week', '$250 a month · 2 classes + 1 speaking class · $20 a class')
+          choice('plan', '2-a-week', '2 classes a week', '$200 a month · about $25 a class'),
+          choice('plan', '3-a-week', '3 classes a week', '$250 a month · 2 classes + 1 speaking class · about $20 a class')
         ]), el('p', { class: 'su-help', text: "You pay nothing today." })];
       },
       ok: function () { return S.plan ? '' : 'Pick one to continue.'; }
