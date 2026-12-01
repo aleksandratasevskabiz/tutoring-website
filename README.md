@@ -45,7 +45,7 @@ link by hand.
 
 Prices: $40/lesson, paid monthly (lessons a week x 4), renews until cancelled. 2 a week $320 (8), 3 $480 (12),
 4 $640 (16), 5 $800 (20), 6 $960 (24).
-Group classes: 2 a week $200 a month (8 classes), 3 a week $250 a month (12 classes). Lessons are 60 min. No calendar booking page.
+Group classes: 2 a week $200 a month ($25 a class), 3 a week (2 classes + 1 speaking class) $250 a month ($20 a class). Classes per month vary with the month. Lessons are 60 min. No calendar booking page.
 
 **Stripe**: five products, each with a recurring price every 4 weeks ($320 / $480 / $640 / $800 / $960),
 one payment link each, kept handy to send after the trial. Turn on the customer portal (Settings >
