@@ -92,11 +92,12 @@ h1 em, h2 em { font-style: normal; background: var(--coral); color: var(--black)
 .band .steps li { background: var(--white); color: var(--black); border-color: var(--white); }
 
 /* pricing */
-.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.plans { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
 @media (max-width: 720px) { .plans { grid-template-columns: minmax(0, 1fr); } }
 .plan { background: var(--white); color: var(--black); border: 2px solid var(--black); border-radius: 24px; padding: 26px; display: grid; gap: 10px; align-content: start; }
 .plan.pick { box-shadow: 7px 7px 0 var(--coral); }
-.plan .tag { justify-self: start; background: var(--coral); border: 2px solid var(--black); border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 700; }
+.plan { position: relative; }
+.plan .tag { position: absolute; top: 0; left: 24px; transform: translateY(-50%); white-space: nowrap; background: var(--coral); border: 2px solid var(--black); border-radius: 999px; padding: 2px 12px; font-size: 13px; font-weight: 700; }
 .plan h3 { font-size: 18px; font-weight: 700; }
 .plan .price { font-family: var(--display); font-weight: 800; font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; }
 .plan .price small { font-family: var(--body); font-weight: 500; font-size: 16px; }
