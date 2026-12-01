@@ -157,9 +157,9 @@
           ];
         }
         return [el('div', { class: 'su-opts', role: 'radiogroup', 'aria-label': 'Classes per week' }, [
-          choice('plan', '2-a-week', '2 classes a week', '$160 every 4 weeks · 8 lessons'),
-          choice('plan', '3-a-week', '3 classes a week', '$240 every 4 weeks · adds a speaking class')
-        ]), el('p', { class: 'su-help', text: "$20 a class. You pay nothing today." })];
+          choice('plan', '2-a-week', '2 classes a week', '$180 every 4 weeks · $22.50 a class'),
+          choice('plan', '3-a-week', '3 classes a week', '$240 every 4 weeks · $20 a class, save $2.50 a class')
+        ]), el('p', { class: 'su-help', text: "You pay nothing today." })];
       },
       ok: function () { return S.plan ? '' : 'Pick one to continue.'; }
     },
@@ -226,7 +226,7 @@
           .map(function (b) { var l = localBlock(b, S.zone); return l.days + ', ' + l.hours; }).join('; ');
         var rows = [
           ['Level', { beginner: 'Complete beginner', 'few-words': 'A few words', conversational: 'Simple conversations' }[S.level]],
-          ['Plan', { '2-a-week': '2 classes a week, $160 / 4 weeks', '3-a-week': '3 classes a week, $240 / 4 weeks', private: 'Private lessons', 'later-group': 'A later group at my level' }[S.plan]],
+          ['Plan', { '2-a-week': '2 classes a week, $180 / 4 weeks', '3-a-week': '3 classes a week, $240 / 4 weeks', private: 'Private lessons', 'later-group': 'A later group at my level' }[S.plan]],
           ['Times', chosen],
           ['Contact', S.name + ' · ' + S.email + ' · ' + S.phone.trim()]
         ];
