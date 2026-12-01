@@ -161,6 +161,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .su-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .su-back { background: none; border: 0; padding: 6px 0; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .su-note { background: rgba(255,111,125,.16); border: 2px solid var(--black); border-radius: 14px; padding: 14px 16px; font-size: 15px; }
+.su-label { font-weight: 700; font-size: 15px; margin-bottom: -10px; }
+.su-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.su-day { border: 2px solid var(--black); border-radius: 12px; padding: 12px 0; background: var(--white); font-weight: 700; font-size: 14px; cursor: pointer; }
+.su-day[aria-pressed="true"] { background: var(--coral); }
 .su-tz { font-size: 14px; color: var(--muted); }
 .su-tz button { background: none; border: 0; padding: 0; text-decoration: underline; font-weight: 700; cursor: pointer; color: var(--black); font-size: 14px; }
 .su-sum { display: grid; gap: 6px; font-size: 15px; border-top: 2px solid var(--black); padding-top: 14px; }
