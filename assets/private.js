@@ -37,7 +37,7 @@
       return el('button', {
         type: 'button', class: 'su-opt', role: 'radio', 'aria-checked': String(on),
         onclick: function () { S.bundle = b.n; renderForm(); }
-      }, [el('span', null, [el('b', { text: b.n + ' lessons a week' }), el('small', { text: b.lessons + ' lessons every 4 weeks · $' + b.price })]), el('span', { class: 'mark', 'aria-hidden': 'true', text: on ? '✓' : '' })]);
+      }, [el('span', null, [el('b', { text: b.n + ' lessons a week' }), el('small', { text: b.lessons + ' lessons every 4 weeks' })]), el('span', { class: 'mark', 'aria-hidden': 'true', text: on ? '✓' : '' })]);
     }));
     function input(id, label, type, key, auto, help) {
       var i = el('input', { id: id, type: type, autocomplete: auto, value: S[key], oninput: function (e) { S[key] = e.target.value; } });
@@ -54,6 +54,7 @@
     });
 
     root.appendChild(el('h2', { class: 'su-title', text: 'How many lessons a week?' }));
+    root.appendChild(el('p', { class: 'su-help', text: '$40 a lesson. You pay for 4 weeks at a time.' }));
     root.appendChild(opts);
     root.appendChild(input('pv-name', 'Your name', 'text', 'name', 'name'));
     root.appendChild(input('pv-email', 'Email', 'email', 'email', 'email'));
