@@ -221,3 +221,6 @@ h1 em, h2 em { font-style: normal; background: var(--coral); color: var(--black)
 /* Sticky nav */
 .top { position: sticky; top: 0; z-index: 20; }
 [id] { scroll-margin-top: 72px; }
+/* More space between nav items */
+.topnav { gap: 36px; }
+@media (max-width: 420px) { .topnav { gap: 18px; } }
