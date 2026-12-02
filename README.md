@@ -1,6 +1,6 @@
 # Group classes website
 
-The site for the beginner Macedonian group classes (first group mid-February 2027).
+The site for the beginner Macedonian group classes (first group starts the first week of January 2027).
 
 - `index.html`: the homepage (link in bio)
 - `join/index.html`: the sign-up page only (the link to send interested people)

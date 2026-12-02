@@ -39,9 +39,9 @@
     return sp === ep ? h12(start) + '-' + h12(end) + ' ' + ep : h12(start) + ' ' + sp + '-' + h12(end) + ' ' + ep;
   }
   function partRange(pt) { return rangeLabel(pt.start, pt.end); }
-  // A local hour in the visitor's zone, as Skopje time (UTC+1 in February).
+  // A local hour in the visitor's zone, as Skopje time (UTC+1 in January).
   function skopjeHour(zone, h) {
-    var probe = new Date(Date.UTC(2027, 1, 17, 12));
+    var probe = new Date(Date.UTC(2027, 0, 6, 12));
     var p = {};
     new Intl.DateTimeFormat('en-US', { timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' })
       .formatToParts(probe).forEach(function (x) { p[x.type] = x.value; });
@@ -139,7 +139,7 @@
       ok: function () { return S.level ? '' : 'Pick the one closest to you.'; }
     },
     {
-      title: function () { return isAdvanced() ? 'The February group starts from zero' : 'How many classes a week?'; },
+      title: function () { return isAdvanced() ? 'The January group starts from zero' : 'How many classes a week?'; },
       body: function () {
         if (isAdvanced()) {
           return [
@@ -248,7 +248,7 @@
         return [
           field('su-notes', 'Optional', el('textarea', { id: 'su-notes', placeholder: "For example: my partner's family is from Bitola and I want to talk to her grandma.", oninput: function (e) { S.notes = e.target.value; } }, [S.notes])),
           el('div', { class: 'su-sum' }, rows.map(function (r) { return el('div', null, [el('span', { text: r[0] }), el('span', { text: r[1] || '' })]); })),
-          el('p', { class: 'su-note', text: isAdvanced() ? 'Saving your spot puts you on my list. Nothing to pay today.' : 'By saving your spot, you confirm you want to start classes in February. Nothing to pay today.' })
+          el('p', { class: 'su-note', text: isAdvanced() ? 'Saving your spot puts you on my list. Nothing to pay today.' : 'By saving your spot, you confirm you want to start classes in January. Nothing to pay today.' })
         ];
       },
       ok: function () { return ''; }
@@ -321,7 +321,7 @@
       root.classList.add('is-done');
       root.appendChild(el('div', { class: 'su-done stack' }, [
         el('h2', { class: 'su-title', tabindex: '-1', text: "You're on the list" + (first ? ', ' + first : '') + '!' }),
-        el('p', { text: msg || "I'll reach out with your class time and payment link once the group is formed. We start in mid-February." })
+        el('p', { text: msg || "I'll reach out with your class time and payment link once the group is formed. We start the first week of January." })
       ]));
       return;
     }
