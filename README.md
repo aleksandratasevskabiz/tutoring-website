@@ -40,7 +40,7 @@ Add `?from=tiktok` (or any word) to a link to see where people came from, in the
 
 ## Things to change by hand later
 
-- Sign-up deadline: "February 1" in index.html and `CLOSES` in form.js
+- Sign-up deadline: "January 1" in index.html and `CLOSES` in form.js
 - Time chips: `GROUPS` in form.js
 
 ## Private lessons (free trial first)

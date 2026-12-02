@@ -5,7 +5,7 @@
   'use strict';
 
   var PRIVATE = '/private/';
-  var CLOSES = 'February 1';
+  var CLOSES = 'January 1';
 
 
   var COUNTRIES = ['US','CA','AU','GB','NZ','MK','DE','CH','AT','SE','NO','DK','NL','BE','FR','IT','ES','PT','IE','LU','FI','PL','CZ','SK','HU','SI','HR','RS','BA','ME','AL','XK','BG','GR','RO','TR','CY','MT','IS','EE','LV','LT','UA','IL','AE','QA','SA','SG','JP','KR','CN','HK','TW','TH','VN','MY','ID','PH','IN','ZA','BR','AR','CL','MX','CO','PE'];
