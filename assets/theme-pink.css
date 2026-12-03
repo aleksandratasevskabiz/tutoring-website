@@ -63,3 +63,4 @@ h1 em, h2 em { background: none; color: var(--black); font-style: normal; paddin
 .top .btn { box-shadow: none; }
 .video-review { margin: 0; max-width: 820px; }
 .video-review video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; border: 1px solid var(--line); background: var(--black); }
+.video-review figcaption { margin-top: 10px; font-size: 14px; font-weight: 600; }
